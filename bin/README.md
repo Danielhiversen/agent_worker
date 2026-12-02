@@ -83,37 +83,19 @@ binary, resolving any older binary shadowing it before continuing.
 
 ## Enable usage in the current project
 
-From the user's working project (not the temporary download directory), run:
+Check the guidance in the working project with `agent-worker guidance --check --project .`.
+Use `agent-worker guidance --print` to preview the managed text. Apply a deliberate
+project setup with `agent-worker guidance --update --project .`. The update preserves
+instructions outside the managed markers. Follow the project's shell prefix.
 
-```bash
-agent-worker guidance --project .
-agent-worker capabilities --json
-```
+## Routing for future sessions
 
-`guidance` creates or refreshes a managed block in `AGENTS.md`, preserving text
-outside its markers. Read and follow that block in this session. If the active
-agent reads another instruction file, add a reference to `AGENTS.md` using its
-supported instruction mechanism and preserve existing content. If no project is
-open, defer this step until the next project. Follow existing shell-prefix rules,
-such as prefixing commands with `rtk`.
-
-## Enable usage in future sessions and projects
-
-Add the following to the active coding agent's supported persistent user
-instructions. Locate its actual configured instruction file or settings; do not
-guess a path or overwrite existing instructions. Update an existing agent-worker
-section instead of adding duplicates.
-
-> Use the globally installed `agent-worker` for bounded local evidence before
-> loading large files. When starting work in a repository, run
-> `agent-worker capabilities --json` to discover installed syntax and model,
-> then `agent-worker guidance --project .` to refresh the project's managed
-> `AGENTS.md` block and follow it. Prefer `inspect`, `slice`, and `pack` for focused
-> reads. Follow project shell-prefix rules (for example, `rtk`). Do not initialize
-> or rebuild graph indexes unless requested.
-
-If persistent instructions cannot be edited, report future-project setup as
-incomplete and identify the setting the user must update.
+> Use agent-worker in the task worktree. For a known file, use slice, and add
+> --lines A:B for a range. Use outline for symbols, search for exact text and
+> inspect for discovery. Check scope, completion and omitted ranges. Pass the
+> exact worktree and task to children. Use a bounded native read when the edit
+> guard requests it. Look up unfamiliar syntax with capabilities --command NAME.
+> Follow the project's shell-prefix and graph rules.
 
 ## Verify by using it
 
